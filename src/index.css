@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: theme("fontFamily.sans");
+    color: theme("colors.leaf.900");
+    background:
+      radial-gradient(
+        1200px 600px at 10% -10%,
+        rgba(116, 173, 96, 0.18),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 500px at 110% 10%,
+        rgba(220, 126, 84, 0.12),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 500px at 50% 120%,
+        rgba(245, 230, 196, 0.55),
+        transparent 65%
+      ),
+      #fdfaf3;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    /* Account for iOS home-indicator and status bar when installed */
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: theme("fontFamily.display");
+    letter-spacing: -0.01em;
+  }
+
+  /* Bigger tap targets on mobile */
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .input-soft {
+    @apply w-full rounded-2xl border border-leaf-200 bg-white/80 px-5 py-4 text-base text-leaf-900 placeholder:text-leaf-400 shadow-soft outline-none transition focus:border-leaf-500 focus:ring-4 focus:ring-leaf-100;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-leaf-100 px-3 py-1.5 text-sm font-medium text-leaf-800 ring-1 ring-leaf-200;
+  }
+
+  .chip-removable {
+    @apply chip cursor-pointer transition hover:bg-leaf-200 active:scale-95;
+  }
+
+  .chip-warm {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-cream-100 px-3 py-1.5 text-sm font-medium text-terracotta-700 ring-1 ring-cream-200;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-leaf-600 px-5 py-3 text-base font-semibold text-white shadow-soft transition hover:bg-leaf-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-warm {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-terracotta-500 px-4 py-3 text-base font-semibold text-white shadow-warm transition hover:bg-terracotta-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-2 text-sm font-medium text-leaf-700 transition hover:bg-leaf-100;
+  }
+
+  .card {
+    @apply rounded-3xl border border-leaf-100 bg-white/80 p-6 shadow-soft backdrop-blur;
+  }
+
+  .card-warm {
+    @apply rounded-3xl border border-cream-200 bg-white/80 p-6 shadow-soft backdrop-blur;
+  }
+}
